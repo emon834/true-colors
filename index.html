@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>True Colors personality test</title>
+<meta name="claude:search" content="A True Colors personality quiz. A person ranks four statements in each of 24 sets by tapping them in order, then sees their Blue, Gold, Orange and Green scores as tall color columns with a written profile, and can save a full PDF with every answer or copy a summary. Bold flat color blocks with simple icons. Also known as a four-color temperament test or personality assessment.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#15151a);--ink:light-dark(#17171c,#f4f3f0);--dim:light-dark(#55555f,#b4b3bd);--line:light-dark(#d6d5dc,#3b3b46);--card:light-dark(#f4f3f6,#22222a);--btn:light-dark(#17171c,#f4f3f0);--btnink:light-dark(#fff,#15151a);
+--A:#1d5bd0;--B:#f4bd16;--C:#f0701f;--D:#17783f;--Ai:#fff;--Bi:#17171c;--Ci:#17171c;--Di:#fff}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(34px,7vw,52px);line-height:1.05;font-weight:800;letter-spacing:-.02em;text-wrap:balance;overflow-wrap:anywhere}h2{font-size:clamp(25px,4vw,34px);line-height:1.12;font-weight:800;letter-spacing:-.01em;text-wrap:balance}h3{font-size:18px;font-weight:800}
+button,input{font:inherit;color:inherit}button{cursor:pointer}
+.btn{min-height:50px;padding:10px 24px;border-radius:12px;border:2px solid var(--btn);background:var(--btn);color:var(--btnink);font-weight:800}
+.btn.alt{background:none;color:var(--ink);border-color:var(--line)}.btn:disabled{opacity:.35;cursor:default}
+.link{background:none;border:0;padding:10px 0;min-height:44px;text-decoration:underline;text-underline-offset:3px;color:var(--ink);font-weight:600}
+:focus-visible{outline:3px solid #7a5cff;outline-offset:3px}h1:focus,h2:focus{outline:none}
+[hidden]{display:none!important}.wrap{max-width:1080px;margin:auto;padding-inline:max(20px,4vw)}.dim{color:var(--dim)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+#start{min-height:100%;display:grid;grid-template-rows:minmax(210px,40vh) auto}
+.poster{display:grid;grid-template-columns:repeat(4,1fr);align-items:end;background:var(--card);overflow:hidden}
+.poster div{display:grid;place-items:start center;padding-top:clamp(16px,4vw,34px);height:100%}
+.poster svg{width:min(58%,92px)}
+.intro{padding-block:30px 40px;display:grid;gap:30px}
+.intro .lead{margin-top:14px;max-width:56ch}
+.how{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:8px}.how li{display:flex;gap:12px;align-items:center}
+.how b{flex:none;width:32px;height:32px;border-radius:50%;background:var(--btn);color:var(--btnink);display:grid;place-items:center}
+form{display:grid;gap:12px;align-content:start}label{font-weight:800}
+#name{width:100%;min-height:52px;padding:10px 14px;border:2px solid var(--line);border-radius:12px;background:var(--bg)}
+@media(min-width:800px){.intro{grid-template-columns:1.3fr 1fr;gap:64px}}
+</style>
+<main id="start" hidden>
+ <div class="poster" id="poster" aria-hidden="true"></div>
+ <div class="wrap intro" style="width:100%">
+  <div><h1>What are your true colors?</h1>
+   <p class="lead">Everyone is a blend of Blue, Gold, Orange and Green. Rank 24 sets of statements to find out which color shines brightest in you. It takes about 10 minutes.</p>
+   <ul class="how"><li><b>4</b>Tap the one most like you first</li><li><b>3</b>Then the next closest</li><li><b>2</b>Then the next. The last one fills in as 1</li></ul></div>
+  <form id="f"><label for="name">Your name, for the results</label><input id="name" autocomplete="name" maxlength="50">
+   <button class="btn" id="go">Start the test</button><button class="link" type="button" id="fresh" hidden>Start over instead</button>
+   <p class="dim" style="font-size:15px">Go with your first instinct. There are no right or wrong answers. Your answers stay in this browser.</p></form>
+ </div>
+</main>
+
+<style>
+#quiz{min-height:100%;display:flex;flex-direction:column}
+.bar{height:8px;background:var(--card)}.bar i{display:block;height:100%;background:var(--ink);transition:width .25s}
+#quiz .wrap{width:100%;max-width:760px}.q{flex:1;padding-block:22px 24px}
+.q>p{margin-bottom:6px}.q h2+p{margin:8px 0 0}
+#opts{display:grid;gap:10px;margin-top:20px}
+.opt{display:flex;gap:14px;align-items:center;text-align:left;width:100%;min-height:68px;padding:12px 16px 12px 12px;border-radius:14px;border:2px solid transparent;background:var(--card);line-height:1.4}
+.opt span{flex:none;width:44px;height:44px;border-radius:50%;border:2px dashed var(--dim);display:grid;place-items:center;font-weight:800;font-size:20px}
+.opt small{display:block;font-size:14px;font-weight:800}.opt[data-r]{border-color:var(--ink)}
+.opt[data-r] span{background:var(--btn);color:var(--btnink);border:0}.opt[data-r="1"]{border-color:var(--line)}
+@media(hover:hover){.opt:hover{border-color:var(--dim)}}
+.nav{position:sticky;bottom:0;background:var(--bg);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0)}.nav .wrap{display:flex;gap:12px;padding-block:12px}.nav #next{flex:1}
+</style>
+<main id="quiz" hidden>
+ <div class="bar" id="bar" role="progressbar" aria-label="Progress" aria-valuemin="0" aria-valuemax="24"><i></i></div>
+ <div class="wrap q"><p class="dim" id="count"></p><h2 id="stem" tabindex="-1"></h2><p class="dim" id="hint" aria-live="polite"></p>
+  <div id="opts"></div><button class="link" id="clear">Clear this set</button></div>
+ <div class="nav"><div class="wrap"><button class="btn alt" id="back">Back</button><button class="btn" id="next">Next</button></div></div>
+</main>
+
+<style>
+.hero{background:var(--c);color:var(--i);padding-top:clamp(28px,5vw,56px)}
+.hero .lead{margin-top:14px;max-width:58ch;font-size:18px}
+.cols{display:grid;grid-template-columns:repeat(4,1fr);align-items:end;height:clamp(290px,44vh,400px);margin-top:26px;background:var(--bg)}
+.cols div{display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:12px 4px;line-height:1.1;font-weight:800}
+.cols svg{width:30px}.cols b{font-size:clamp(30px,8vw,52px);display:block}.cols p{text-align:center}
+.act{display:flex;flex-wrap:wrap;gap:12px;padding-block:24px 0}.act .btn{flex:1 1 180px}
+#msg{min-height:1.5em;padding-top:8px}
+#alt{padding-top:8px;display:grid;gap:16px;justify-items:start}#alt a{text-decoration:none}#pic{width:100%;max-width:420px;border:1px solid var(--line);-webkit-touch-callout:default;-webkit-user-select:auto;user-select:auto}
+.sec{padding-block:28px}.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:16px}
+.tabs button{min-height:48px;border-radius:12px;border:0;background:var(--card);font-weight:800;padding:8px 4px}.tabs [aria-pressed=true]{background:var(--c);color:var(--i)}
+.prof{margin-top:22px}.prof>p{font-size:19px;max-width:62ch}
+.grid{display:grid;gap:22px 44px;margin-top:24px}.grid p,.grid ul{margin:4px 0 0}.grid ul{padding-left:20px}
+@media(min-width:700px){.grid{grid-template-columns:1fr 1fr}}
+.two{display:grid}.two>div{background:var(--c);color:var(--i);padding:30px max(20px,4vw)}.two p{margin-top:8px;max-width:56ch}
+@media(min-width:800px){.two{grid-template-columns:1fr 1fr}}
+.foot{padding-block:28px 48px}.foot p{max-width:66ch;margin-bottom:12px}
+</style>
+<main id="result" hidden>
+ <div id="top"></div>
+ <div class="wrap"><div class="act"><button class="btn" id="pdf">Save full results as PDF</button><button class="btn alt" id="copy">Copy summary</button></div><p id="msg" role="status">The PDF has your summary, all four color explanations and every answer.</p>
+ <div id="alt" hidden><p id="altp"></p><a class="btn" id="open" target="_blank" rel="noopener">Open the PDF</a><img id="pic" alt="Picture of your True Colors results"></div></div>
+ <div class="wrap sec"><h2>Read about each color</h2><div class="tabs" id="tabs"></div><div class="prof" id="prof"></div></div>
+ <div class="two" id="two"></div>
+ <div class="wrap foot"><p>No color is better than another, and nobody is only one. Your brightest color shows what comes naturally. The paler ones are skills you can still call on, with more effort.</p>
+  <p class="dim" style="font-size:15px">Each color scores between 24 and 96, the four always total 240, and 60 would be a perfectly even split. This is for self-reflection, not a clinical assessment, and is not an official True Colors product.</p>
+  <button class="link" id="edit">Change my answers</button><br><button class="link" id="again">Retake or hand to someone else</button></div>
+</main>
+
+<script>{
+const Q=[["Which statement is most like you?", [["A", "I need to feel unique and authentic."], ["B", "I follow the rules and respect authority."], ["C", "I act on a moment's notice."], ["D", "I seek knowledge and understanding."]]], ["Which statement is most like you?", [["D", "I live life by my own standard."], ["A", "I look for meaning and significance in life."], ["B", "I have a strong sense of what is right and what is wrong."], ["C", "I consider life as a game, here and now."]]], ["Which statement is most like you?", [["C", "I need fun, variety, stimulation, and excitement."], ["D", "I need explanations and answers."], ["A", "I need to contribute, to encourage, and to care."], ["B", "I need to be useful and belong."]]], ["Which statement is most like you?", [["A", "I value integrity and unity in relationships."], ["B", "I value home, family and tradition."], ["C", "I value skill, resourcefulness, and courage."], ["D", "I value intelligence, insight, fairness and justice."]]], ["Which statement is most like you?", [["D", "I am a natural non-conformist, a visionary, and a problem solver."], ["A", "I am a natural romantic, a poet, and a nurturer."], ["B", "I am a natural preserver, a good citizen and helpful."], ["C", "I am a natural trouble-shooter, a performer, and a competitor."]]], ["Which words are most like you?", [["B", "Loyal, Dependable, Prepared"], ["C", "Witty, Charming, Spontaneous"], ["D", "Analytical, Global, Conceptual"], ["A", "Enthusiastic, Sympathetic, Personal"]]], ["Which words are most like you?", [["B", "Thorough, Sensible, Punctual"], ["C", "Impulsive, Generous, Impactful"], ["D", "Cool, Calm, Collected"], ["A", "Warm, Communicative, Compassionate"]]], ["Which words are most like you?", [["A", "Idealistic, Spiritual, Sincere"], ["B", "Faithful, Stable, Organized"], ["C", "Optimistic, Eager, Bold"], ["D", "Inventive, Logical, Perfectionist"]]], ["Which words are most like you?", [["C", "Physical, Immediate, Fraternal"], ["D", "Abstract, Hypothetical, Investigative"], ["A", "Peaceful, Flexible, Imaginative"], ["B", "Caring, Concerned, Concrete"]]], ["Which statement is most like you?", [["C", "In love, I seek a relationship with shared activities and interests. With my mate, I like to explore new ways to energize the relationship. As a lover I need to be bold; I thrive on physical contact. I believe in leaving plans flexible, so I can choose what to do when the moment arrives."], ["D", "In love, I prefer to let my head rule my heart. I dislike repetition, so it is difficult for me to continuously express feelings. I believe that once feelings are stated, they are obvious to a partner. I am uneasy when my emotions control me. I want to establish a relationship, leave it to maintain itself, and turn my energies back to my career."], ["A", "In love, I seek harmonious relationships and believe in true love. I am romantic, and cherish the small gestures of love. I am affectionate, supportive and a good listener. I enjoy doing thoughtful things for others. I bring drama, warmth, and empathy to relationships."], ["B", "In love, I am serious and tend to have traditional, conservative views of both love and marriage. I want a mate who can work along with me, building a secure, predictable life together. I demonstrate love and affection through the practical things I do for my loved ones."]]], ["Which statement is most like you?", [["B", "At work, I provide stability and can maintain organization. My ability to handle details and to work hard make me the backbone of many organizations. I believe that work comes before play, even if I must work overtime to complete the job."], ["C", "At work, I am bored and restless with jobs that are routine and structured, and satisfied in careers that allow me independence and freedom while using my physical coordination and my love of tools. I view any kind of tool as an extension of self. I am a natural performer."], ["D", "At work, I am conceptual and an independent thinker. For me, work is play. I am drawn to constant challenge in careers, and like to develop models, explore ideas, or build systems to satisfy my need to deal with the innovative. Once I have perfected an idea, I prefer to move on, leaving the project to be maintained and supported by others."], ["A", "At work, I have a strong desire to influence others so they lead more significant lives. I often work in the arts, communications, education, and the helping professions. I am adept at motivating and interacting with others."]]], ["Which statement is most like you?", [["A", "In childhood, I was imaginative and creative. I flourished with encouragement rather than competition, and wanted others to like me. I reacted with great sensitivity to discordance or rejection and sought recognition. I responded best to my teachers who were warm and friendly."], ["B", "In childhood, I wanted to follow the rules and regulations of the school. I understood and respected authority and was comfortable with academic routine. I was the easiest of all types of children to adapt to the educational system."], ["C", "In childhood, of all types of children, I had the most difficult time fitting into an academic routine. I learned by doing and experimenting, rather than by listening and reading. I needed physical involvement in the learning process and was motivated by my own natural competitive nature and sense of fun."], ["D", "In childhood, I appeared to be older than my years. I was focused on my greater interests, and achieved more in subjects that were mentally stimulating. I was impatient with drill and routine. I questioned authority, and found it necessary to respect teachers before I could learn from them."]]], ["If I won the lottery, the 1st thing I would do with the money would most likely be:", [["A", "Share it with friends and relatives"], ["B", "Put it in the bank for family and heirs"], ["C", "Throw a big party"], ["D", "Create a new venture, fulfill an ambition"]]], ["I naturally tend to be more interested in:", [["A", "Literature and the humanities"], ["B", "Business and law"], ["C", "Arts and crafts"], ["D", "Science and engineering"]]], ["I tend to seek relationships based mainly on:", [["D", "Shared intellectual ideas"], ["A", "Romance and love"], ["B", "Comfort and security"], ["C", "Excitement and adventure"]]], ["What I value most is:", [["B", "Loyalty"], ["C", "Action"], ["D", "Intelligence"], ["A", "Friendship"]]], ["If an extra-terrestrial appeared at my front door, I would be more likely to:", [["A", "Try to befriend it and invite it in"], ["B", "Close the door and call the cops"], ["C", "Grab and capture it"], ["D", "Ask where it's from and how it got here"]]], ["I tend to work best when I am:", [["D", "Left on my own"], ["A", "With people I like"], ["B", "In a structured organization"], ["C", "The leader of the team"]]], ["When disaster strikes, I would be more likely to:", [["A", "Be emotionally distraught"], ["B", "Make the best of it"], ["C", "Laugh it off and move on"], ["D", "Figure out why"]]], ["My idea of a great vacation would be:", [["B", "A traditional family vacation"], ["C", "A white water rafting adventure"], ["D", "A scientific expedition"], ["A", "A spiritual retreat or romantic get-a-way"]]], ["My ideal workspace would tend to be:", [["A", "Friendly and cozy"], ["B", "Organized and neat"], ["C", "Free-form and fun"], ["D", "High tech and efficient"]]], ["I tend to make decisions based on:", [["A", "Feelings and emotion"], ["B", "Past precedent and procedures"], ["C", "Impulse and whims"], ["D", "Logic and research"]]], ["If I could be anything I wanted, I would be more likely to be:", [["D", "An inventor"], ["A", "A spiritual guru"], ["B", "A chief executive"], ["C", "An actor or artisan"]]], ["The words that describe the real me the best are:", [["C", "Bold and Adventurous"], ["D", "Competent and Knowledgeable"], ["A", "Warm and Compassionate"], ["B", "Practical and Dependable"]]]];
+const C={
+A:{n:'Blue',rgb:[.114,.357,.816],w:1,d:'M12 21C5 15.5 2 12 2 8a5 5 0 0 1 10-1.6A5 5 0 0 1 22 8c0 4-3 7.5-10 13Z',tag:'connection and authenticity',
+ sum:'You lead with your heart. You look for meaning, want relationships to be real, and notice how people are feeling before they say it.',
+ str:['Empathy and warm communication','Bringing out the best in others','Imagination and idealism','Building harmony in a group'],
+ need:'To feel unique and authentic, to care for others, and to be appreciated for who you are.',
+ work:'You do your best with people you like, in a friendly and cooperative place where the work helps somebody.',
+ love:'You are affectionate and supportive. Small thoughtful gestures mean a great deal, both given and received.',
+ stress:'Conflict, coldness, rejection or insincerity. You may take things personally or say yes too often.',
+ tip:'Be sincere. Ask how they are and listen, share something of yourself, and say thank you out loud.',
+ sec:'adds warmth. You check how a choice will land with people, and you want it to mean something.',
+ low:'Reading feelings, or talking about your own, may take deliberate effort. Try asking how someone feels before offering a fix.'},
+B:{n:'Gold',rgb:[.957,.741,.086],w:0,d:'M12 2.5 2 11h3v10h5v-6h4v6h5V11h3Z',tag:'responsibility and order',
+ sum:'You are the one people count on. You value home, family and tradition, keep your word, and like to know the plan and do things right.',
+ str:['Dependability and follow-through','Organizing people and details','A strong sense of right and wrong','Loyalty to family and community'],
+ need:'To be useful, to belong, and to have stability with clear expectations.',
+ work:'You bring structure and finish what you start. You thrive with defined roles, realistic deadlines and orderly surroundings.',
+ love:'You are serious and steady. You show love through practical help and want to build a secure life together.',
+ stress:'Disorder, last-minute changes, broken commitments or people ignoring the rules. You may take on too much or turn rigid.',
+ tip:'Be on time, be prepared, and do what you said you would. Give notice of changes and recognize their hard work.',
+ sec:'adds structure. You like a plan, keep your commitments and make sure things get finished.',
+ low:'Routine, rules and paperwork may feel confining. One simple habit, such as a single list or calendar, can go a long way.'},
+C:{n:'Orange',rgb:[.941,.439,.122],w:0,d:'M14 1.5 4 14h6.5L9 22.5 20 9.5h-7Z',tag:'freedom and action',
+ sum:'You live in the moment. You want variety and excitement, learn by doing, and stay quick on your feet when something goes wrong.',
+ str:['Acting fast in a crisis','Courage and resourcefulness','Energy, humor and charm','Hands-on skill and performance'],
+ need:'Freedom, fun and stimulation, with room to act on the spur of the moment.',
+ work:'You want independence, movement and quick results. Competition and hands-on problems bring out your best.',
+ love:'You are playful and bold. You connect through shared activities and like to keep plans flexible.',
+ stress:'Routine, waiting, tight rules or too much talk before action. You may get restless or act before thinking it through.',
+ tip:'Be direct and keep it short. Make it active, give them options, and let them do it their own way.',
+ sec:'adds energy. You are willing to take a chance, lighten the mood and get moving.',
+ low:'Spontaneity and risk may feel uncomfortable. Try leaving one afternoon unplanned, or saying yes before you have every detail.'},
+D:{n:'Green',rgb:[.09,.471,.247],w:1,d:'M12 2a7 7 0 0 0-4 12.7V18h8v-3.3A7 7 0 0 0 12 2ZM8.5 19.5h7V21a1.5 1.5 0 0 1-1.5 1.5h-4A1.5 1.5 0 0 1 8.5 21Z',tag:'knowledge and competence',
+ sum:'You want to understand how things work. You think independently, look for the logic behind a claim, and enjoy a hard problem.',
+ str:['Analysis and problem solving','Seeing systems and the big picture','Staying calm and objective','Inventing new approaches'],
+ need:'Explanations and answers, competence in what you do, and independence to think.',
+ work:'You like to design, explore and improve. You do well left alone with a challenge, then prefer to hand off the upkeep.',
+ love:'You value shared ideas and let your head guide your heart. Feelings run deep, though you may not say them often.',
+ stress:'Small talk, repetition, emotional pressure or decisions without reasons. You may withdraw or become critical.',
+ tip:'Give the reason first. Be logical and accurate, welcome their questions, and allow time to think.',
+ sec:'adds analysis. You want the reasons behind things and weigh the evidence before deciding.',
+ low:'Long analysis or abstract theory may drain you. On a big decision, pause to ask what the evidence says.'}};
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
+const icon=k=>`<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="${C[k].d}"/></svg>`;
+const sty=k=>`--c:var(--${k});--i:var(--${k}i);background:var(--${k});color:var(--${k}i)`;
+const KEY='true-colors-v1',fresh=()=>({view:'start',name:'',at:0,a:Q.map(()=>({})),date:''});
+let S=fresh(),tab=null;
+const ok=s=>s&&Array.isArray(s.a)&&s.a.length===Q.length&&s.a.every(x=>x&&typeof x==='object');
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+// S.a[q] maps color key -> points (4 = most like me)
+const done=q=>Object.keys(S.a[q]).length===4,count=()=>S.a.filter((_,i)=>done(i)).length;
+function score(){const t={A:0,B:0,C:0,D:0};for(const x of S.a)for(const k in t)t[k]+=x[k]||0;return Object.keys(t).map(k=>({k,v:t[k]})).sort((a,b)=>b.v-a.v)}
+const list=a=>a.length<2?a[0]:a.slice(0,-1).join(', ')+' and '+a[a.length-1];
+function verdict(r){
+ const top=r.filter(x=>x.v===r[0].v),n=top.map(x=>C[x.k].n);
+ const who=S.name?S.name+', you':'You';
+ if(top.length===4)return{top,h:who+' are an even blend of all four colors',p:'All four colors scored the same, which is rare. You can move between styles as the moment calls for it.'};
+ if(top.length>1)return{top,h:`${who} shine equally ${list(n)}`,p:`${list(n)} tied for your brightest color, so the profile for each one describes you.`};
+ const gap=r[0].v-r[1].v;
+ return{top,h:`${who} shine brightest in ${n[0]}`,p:C[r[0].k].sum+(gap<4?` ${C[r[1].k].n} is only ${gap} point${gap>1?'s':''} behind, so expect to see yourself in both.`:'')};
+}
+// second color and stretch color, skipping any that tied for brightest
+function sides(r,top){const rest=r.slice(top.length),o=[];if(rest.length>1)o.push([rest[0].k,`${C[rest[0].k].n} supports you`,`Your ${top.length>1?'next':'second'} color ${C[rest[0].k].sec}`]);if(rest.length){const k=rest[rest.length-1].k;o.push([k,`${C[k].n} is your stretch`,C[k].low])}return o}
+function show(v,focus){S.view=v;save();for(const i of['start','quiz','result'])$(i).hidden=i!==v;({start,quiz,result})[v]();if(focus){scrollTo(0,0);const h=v==='quiz'?$('stem'):v==='result'?$('rh'):null;h&&h.focus({preventScroll:true})}}
+function start(){$('name').value=S.name;const c=S.a.some(x=>Object.keys(x).length);$('go').textContent=c?(count()===24?'See my results':`Continue at question ${S.at+1}`):'Start the test';$('fresh').hidden=!c}
+const RL={4:'Most like me',3:'Second',2:'Third',1:'Least like me'};
+function quiz(){
+ const [stem,o]=Q[S.at],a=S.a[S.at],n=Object.keys(a).length;
+ $('count').textContent=`Question ${S.at+1} of ${Q.length}`;$('bar').firstElementChild.style.width=count()/Q.length*100+'%';$('bar').setAttribute('aria-valuenow',count());
+ $('stem').textContent=stem;
+ $('hint').textContent=['Tap the one most like you.','Now the next most like you.','And the next. The last fills in for you.','','All ranked. Tap one to change it.'][n];
+ $('opts').innerHTML=o.map(([k,t])=>`<button class="opt" data-k="${k}" ${a[k]?`data-r="${a[k]}"`:''}><span>${a[k]||''}</span><div>${a[k]?`<small>${RL[a[k]]}</small>`:''}${esc(t)}</div></button>`).join('');
+ $('clear').style.visibility=n?'visible':'hidden';$('next').disabled=n<4;$('next').textContent=S.at===Q.length-1?'See my results':'Next';
+}
+function pick(k){
+ const a=S.a[S.at];
+ if(a[k]){let v=a[k];if(v===1)v=2;for(const j in a)if(a[j]<=v)delete a[j]} // undo this pick and the ones after it
+ else{a[k]=4-Object.keys(a).length;if(Object.keys(a).length===3)for(const j of'ABCD')if(!a[j])a[j]=1}
+ save();quiz();document.querySelector(`.opt[data-k=${k}]`).focus({preventScroll:true});
+}
+function finish(){const miss=Q.findIndex((_,i)=>!done(i));if(miss>=0){S.at=miss;show('quiz',1)}else{S.date=S.date||new Date().toLocaleDateString('en-US',{year:'numeric',month:'long',day:'numeric'});show('result',1)}}
+let pdfJob=null;
+function result(){
+ const r=score(),v=verdict(r),t=r[0].k;tab=tab||t;$('msg').textContent='The PDF has your summary, all four color explanations and every answer.';$('alt').hidden=true;
+ $('top').innerHTML=`<div class="hero" style="${sty(t)}"><div class="wrap"><h1 id="rh" tabindex="-1">${esc(v.h)}</h1><p class="lead">${esc(v.p)}</p></div><div class="cols">${r.map(x=>`<div style="${sty(x.k)};height:${x.v/r[0].v*100}%;${x.v/r[0].v<.5?'justify-content:end':''}">${x.v/r[0].v<.5?'':icon(x.k)}<p><b>${x.v}</b>${C[x.k].n}</p></div>`).join('')}</div></div>`;
+ $('two').innerHTML=sides(r,v.top).map(([k,h,p])=>`<div style="${sty(k)}"><h2>${h}</h2><p>${p}</p></div>`).join('');
+ tabs(r);pdfJob=lib().then(makePdf);pdfJob.catch(()=>{});
+}
+const PARTS=[['What you need','need'],['At work','work'],['In relationships','love'],['What wears you down','stress']];
+function tabs(r){
+ const c=C[tab];$('tabs').innerHTML=r.map(x=>`<button data-k="${x.k}" aria-pressed="${x.k===tab}" style="--c:var(--${x.k});--i:var(--${x.k}i)">${C[x.k].n}</button>`).join('');
+ $('prof').innerHTML=`<p>${c.sum}</p><div class="grid"><div><h3>Strengths</h3><ul>${c.str.map(s=>`<li>${s}</li>`).join('')}</ul></div>${PARTS.map(([h,k])=>`<div><h3>${h}</h3><p>${c[k]}</p></div>`).join('')}<div><h3>How others can connect with ${c.n==='Orange'?'an':'a'} ${c.n}</h3><p>${c.tip}</p></div></div>`;
+}
+let libJob;const lib=()=>self.PDFLib?Promise.resolve():libJob=libJob||new Promise((y,n)=>{const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js';s.onload=y;s.onerror=()=>{libJob=null;s.remove();n(Error('lib'))};document.head.append(s)});
+async function makePdf(){
+ const {PDFDocument,StandardFonts,rgb}=PDFLib,d=await PDFDocument.create(),R=await d.embedFont(StandardFonts.Helvetica),B=await d.embedFont(StandardFonts.HelveticaBold);
+ const ink=rgb(.09,.09,.11),dim=rgb(.36,.36,.4),wh=rgb(1,1,1),W=612,H=792,M=48,col=k=>rgb(...C[k].rgb),on=k=>C[k].w?wh:ink;
+ const fits=s=>{try{B.encodeText(s);return true}catch(e){return false}};
+ const r=score(),okName=fits(S.name),keep=S.name;let v;if(!okName)S.name='';v=verdict(r);S.name=keep;
+ d.setTitle('True Colors results');
+ let p=d.addPage([W,H]);
+ const wrap=(s,f,z,w)=>{const o=[];let l='';for(const x of s.split(' ')){const t=l?l+' '+x:x;if(l&&f.widthOfTextAtSize(t,z)>w){o.push(l);l=x}else l=t}o.push(l);return o};
+ const text=(s,x,y,w,z=11,f=R,c=ink,lh=1.42)=>{for(const l of wrap(s,f,z,w)){y+=z*lh;p.drawText(l,{x,y:H-y+z*.3,size:z,font:f,color:c})}return y};
+ const box=(x,y,w,h,c)=>p.drawRectangle({x,y:H-y-h,width:w,height:h,color:c});
+ const mark=(k,x,y,z,c)=>p.drawSvgPath(C[k].d,{x,y:H-y,scale:z/24,color:c,borderWidth:0});
+ const t=r[0].k;
+ // page 1: verdict and spectrum
+ let hz=28;while(hz>12&&v.h.split(' ').some(q=>B.widthOfTextAtSize(q,hz)>W-2*M))hz--;
+ const hl=wrap(v.h,B,hz,W-2*M).length,pl=wrap(v.p,R,12.5,W-2*M).length,hh=66+hl*32+pl*18+24;
+ box(0,0,W,hh,col(t));
+ p.drawText('True Colors results',{x:M,y:H-42,size:11,font:B,color:on(t)});p.drawText(S.date,{x:W-M-R.widthOfTextAtSize(S.date,11),y:H-42,size:11,font:R,color:on(t)});
+ let y=text(v.h,M,52,W-2*M,hz,B,on(t),1.14);y=text(v.p,M,y+10,W-2*M,12.5,R,on(t),1.44);
+ const base=hh+340,cw=(W-2*M)/4;
+ r.forEach((x,i)=>{const h=310*x.v/r[0].v,X=M+i*cw;box(X,base-h,cw,h,col(x.k));if(h>100)mark(x.k,X+cw/2-13,base-h+12,26,on(x.k));
+  const n=String(x.v),nm=C[x.k].n;p.drawText(n,{x:X+cw/2-B.widthOfTextAtSize(n,34)/2,y:H-base+30,size:34,font:B,color:on(x.k)});p.drawText(nm,{x:X+cw/2-B.widthOfTextAtSize(nm,13)/2,y:H-base+13,size:13,font:B,color:on(x.k)})});
+ y=base+26;
+ if(!okName){const c=document.createElement('canvas'),g=c.getContext('2d');c.width=1000;c.height=90;g.font='bold 48px sans-serif';g.textBaseline='middle';g.fillStyle='#17171c';g.fillText(S.name,0,45);const im=await d.embedPng(c.toDataURL('image/png'));p.drawImage(im,{x:M,y:H-y-18,width:250,height:22.5});y+=26}
+ {const g=24,w=(W-2*M-g)/2;sides(r,v.top).forEach(([k,h,q],i)=>{const X=M+i*(w+g);box(X,y,w,5,col(k));text(q,X,text(h,X,y+12,w,14,B),w)})}
+ text('Each color scores between 24 and 96 and the four total 240. No color is better than another, and everyone is a blend. For self-reflection, not a clinical assessment. Not an official True Colors product.',M,H-70,W-2*M,9,R,dim);
+ // full explanation of every color, brightest first, two to a page
+ const g=28,w=(W-2*M-g)/2,tops=v.top.map(x=>x.k);
+ r.forEach(({k,v:pts},n)=>{const c=C[k];
+  if(n%2===0){p=d.addPage([W,H]);y=0;if(!n)y=text('What each color means',M,30,W-2*M,20,B),y=text('Each profile describes someone whose brightest color it is. The higher your score, the more of it will sound like you.',M,y,W-2*M,10.5,R,dim)+12;else y=36}
+  box(M,y,W-2*M,40,col(k));mark(k,M+12,y+9,22,on(k));p.drawText(c.n+': '+c.tag,{x:M+44,y:H-y-26,size:15,font:B,color:on(k)});p.drawText(String(pts),{x:W-M-14-B.widthOfTextAtSize(String(pts),18),y:H-y-27,size:18,font:B,color:on(k)});
+  y=text(c.sum,M,y+48,W-2*M,11.5)+8;
+  const cells=[['Strengths',c.str],...PARTS.map(([h,q])=>[h,c[q]]),[tops.includes(k)?'How others can connect with you':'How to connect with '+(c.n==='Orange'?'an ':'a ')+c.n,c.tip]];
+  for(let i=0;i<cells.length;i+=2){let m=y;cells.slice(i,i+2).forEach(([h,q],j)=>{const X=M+j*(w+g);let z=text(h,X,y,w,11.5,B);if(Array.isArray(q))q.forEach(a=>{z=text('• '+a,X,z,w,10)});else z=text(q,X,z,w,10);m=Math.max(m,z)});y=m+8}
+  y+=20;
+ });
+ // every answer, highest rank first
+ p=d.addPage([W,H]);y=text('All your answers',M,30,W-2*M,20,B);y=text('Each set is listed from most like you (4) to least like you (1), with the color each statement counts toward.',M,y,W-2*M,10.5,R,dim)+12;
+ const tw=W-2*M-96;
+ Q.forEach(([stem,o],n)=>{const rows=o.map(([k,q])=>({k,q,v:S.a[n][k]})).sort((a,b)=>b.v-a.v),need=20+rows.reduce((a,x)=>a+wrap(x.q,R,10,tw).length*14.2+5,0);
+  if(y+need>H-52){p=d.addPage([W,H]);y=36}
+  y=text(`${n+1}. ${stem}`,M,y,W-2*M,11.5,B)+4;
+  for(const x of rows){p.drawText(String(x.v),{x:M+4,y:H-y-11.2,size:11,font:B,color:ink});box(M+22,y+1.5,58,14,col(x.k));const nm=C[x.k].n;p.drawText(nm,{x:M+51-B.widthOfTextAtSize(nm,9)/2,y:H-y-11.8,size:9,font:B,color:on(x.k)});y=text(x.q,M+92,y,tw,10)+5}
+  y+=12});
+ if(y+50>H-52){p=d.addPage([W,H]);y=36}
+ box(M,y,W-2*M,1,ink);text('Totals: '+r.map(x=>C[x.k].n+' '+x.v).join(', ')+'. All points add up to 240.',M,y+8,W-2*M,11.5,B);
+ const pg=d.getPages();pg.forEach((q,i)=>{const l=`Page ${i+1} of ${pg.length}`;q.drawText(l,{x:W-M-R.widthOfTextAtSize(l,9),y:24,size:9,font:R,color:dim})});
+ return d.save();
+}
+const inApp=!!self.claude?.use,dl=inApp?claude.use('downloads').catch(()=>null):null;
+const fname=()=>('True Colors - '+(S.name.replace(/[^\p{L}\p{N} _-]/gu,'').trim()||'results')+'.pdf');
+// results as one picture: pressing and holding it saves it even where files can't be saved
+function picture(){
+ const c=document.createElement('canvas'),g=c.getContext('2d'),W=1080,M=64,r=score(),v=verdict(r),t=r[0].k,css=k=>'rgb('+C[k].rgb.map(x=>Math.round(x*255))+')',on=k=>C[k].w?'#fff':'#17171c';
+ const font=(z,b)=>g.font=`${b?800:400} ${z}px Figtree,system-ui,sans-serif`;
+ const lines=(q,w)=>{const o=[];let l='';for(const x of q.split(' ')){const n=l?l+' '+x:x;if(l&&g.measureText(n).width>w){o.push(l);l=x}else l=n}return o.push(l),o};
+ let hz=68;font(hz,1);while(hz>24&&v.h.split(' ').some(q=>g.measureText(q).width>W-2*M))font(--hz,1);
+ const hl=lines(v.h,W-2*M);font(34);const pl=lines(v.p,W-2*M),sd=sides(r,v.top),cw=(W-2*M-48)/2;font(30);
+ const sl=sd.map(x=>lines(x[2],cw)),top=70+hl.length*hz*1.1+pl.length*48+50,base=top+560,H=Math.round(base+(sd.length?130+Math.max(...sl.map(x=>x.length))*42:0)+90);
+ c.width=W;c.height=H;g.fillStyle='#fff';g.fillRect(0,0,W,H);g.fillStyle=css(t);g.fillRect(0,0,W,top);g.fillStyle=on(t);
+ let y=70+hz*.75;font(hz,1);for(const l of hl){g.fillText(l,M,y);y+=hz*1.1}font(34);y+=4;for(const l of pl){g.fillText(l,M,y);y+=48}
+ g.textAlign='center';r.forEach((x,i)=>{const w=W/4,h=530*x.v/r[0].v,X=i*w;g.fillStyle=css(x.k);g.fillRect(X,base-h,w+1,h);g.fillStyle=on(x.k);
+  if(x.v/r[0].v>=.5){g.save();g.translate(X+w/2-32,base-h+26);g.scale(64/24,64/24);g.fill(new Path2D(C[x.k].d));g.restore()}
+  font(76,1);g.fillText(x.v,X+w/2,base-62);font(32,1);g.fillText(C[x.k].n,X+w/2,base-22)});
+ g.textAlign='left';sd.forEach(([k,h],i)=>{const X=M+i*(cw+48);g.fillStyle=css(k);g.fillRect(X,base+36,cw,10);g.fillStyle='#17171c';font(36,1);g.fillText(h,X,base+92);font(30);sl[i].forEach((l,n)=>g.fillText(l,X,base+138+n*42))});
+ g.fillStyle='#5c5c66';font(22);g.fillText('True Colors results, '+S.date+'. Not an official True Colors product.',M,H-32);
+ return c.toDataURL('image/png');
+}
+let url;
+function otherWays(f){
+ $('msg').textContent='The PDF has not been saved. This view doesn’t allow it.';
+ $('altp').textContent='Press and hold the picture below to save or share your summary.'+(inApp?'':' To get the PDF, try the button, or open this page in Safari or Chrome.');
+ if(url)URL.revokeObjectURL(url);$('open').hidden=inApp;if(!inApp)$('open').href=url=URL.createObjectURL(f);
+ $('pic').src=picture();$('alt').hidden=false;
+}
+async function savePdf(){
+ const m=$('msg'),b=$('pdf');b.disabled=true;$('alt').hidden=true;m.textContent='Making your PDF…';
+ try{
+  let bytes;try{bytes=await pdfJob}catch(e){await lib();bytes=await makePdf()}
+  const filename=fname(),f=new File([bytes],filename,{type:'application/pdf'});
+  if(inApp){const s=await Promise.race([dl,new Promise(r=>setTimeout(r,8000,null))]);
+   if(!s)return otherWays(f);
+   try{await s.save({filename,data:f});m.textContent='PDF handed to your device. If you don’t see it, tap again.'}
+   catch(e){otherWays(f);m.textContent='The PDF was not saved. Tap Save again to retry, or use the picture.'}
+   return}
+  if(matchMedia('(pointer:coarse)').matches){
+   if(navigator.canShare?.({files:[f]}))try{await navigator.share({files:[f]});m.textContent='';return}catch(e){if(e.name==='AbortError'){m.textContent='';return}}
+   return otherWays(f)}
+  const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=filename;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),6e4);m.textContent='Check your browser’s downloads for “'+filename+'”.';
+ }catch(e){m.textContent='The PDF couldn’t be made. Check your connection and tap again.'}finally{b.disabled=false}
+}
+async function copy(){const r=score(),v=verdict(r),s=`${S.name?S.name+'’s':'My'} True Colors: ${r.map(x=>C[x.k].n+' '+x.v).join(', ')}.\n${v.p}`;
+ try{await navigator.clipboard.writeText(s);$('msg').textContent='Summary copied.'}catch(e){$('msg').textContent=s}}
+$('poster').innerHTML=[['B',78],['A',100],['D',62],['C',88]].map(([k,h])=>`<div style="${sty(k)};height:${h}%">${icon(k)}</div>`).join('');
+$('name').oninput=e=>{S.name=e.target.value.trim();save()};
+$('f').onsubmit=e=>{e.preventDefault();count()===24?finish():show('quiz',1);lib().catch(()=>{})};
+const reset=()=>{S=fresh();tab=null;show('start',1)};
+$('fresh').onclick=$('again').onclick=reset;
+$('opts').onclick=e=>{const b=e.target.closest('.opt');b&&pick(b.dataset.k)};
+$('clear').onclick=()=>{S.a[S.at]={};save();quiz();$('stem').focus({preventScroll:true})};
+$('back').onclick=()=>{if(S.at){S.at--;show('quiz',1)}else show('start',1)};
+$('next').onclick=()=>{if(S.at<Q.length-1){S.at++;show('quiz',1)}else finish()};
+$('edit').onclick=()=>{S.at=0;S.date='';tab=null;show('quiz',1)};
+$('tabs').onclick=e=>{const b=e.target.closest('button');if(b){tab=b.dataset.k;tabs(score());document.querySelector(`#tabs [data-k=${tab}]`).focus({preventScroll:true})}};
+$('pdf').onclick=savePdf;$('copy').onclick=copy;
+const boot=d=>{let s=d;if(!ok(s))try{s=JSON.parse(localStorage.getItem(KEY))}catch(e){}if(ok(s))S={...fresh(),...s};if(S.view==='result'&&count()<24)S.view='quiz';show(S.view)};
+self.claude?.hot?.snapshot?.(()=>S);
+self.claude?.hot?.ready?claude.hot.ready(boot):boot(self.claude?.hot?.data);
+}</script></body></html>
